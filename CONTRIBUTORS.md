@@ -27,6 +27,7 @@ We celebrate every developer, designer, documentarian, and tester who has helped
 * [@flaviomartil](https://github.com/flaviomartil) (2 contributions)
 * [@alphan3231](https://github.com/alphan3231) (1 contribution)
 * [@AS0790](https://github.com/AS0790) (1 contribution)
+* [@DevByPurva](https://github.com/DevByPurva) (1 contribution)
 * [@jwalith4418-Mj](https://github.com/jwalith4418-Mj) (1 contribution)
 * [@MentalOfCrow](https://github.com/MentalOfCrow) (1 contribution)
 * [@PrathamShenoy14](https://github.com/PrathamShenoy14) (1 contribution)
