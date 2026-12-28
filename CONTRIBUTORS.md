@@ -15,13 +15,13 @@ A massive thank you to everyone who has contributed to making **GitVerse** the g
 We celebrate every developer, designer, documentarian, and tester who has helped improve GitVerse:
 
 <!-- contributors:start -->
-* [@TheVicky1](https://github.com/TheVicky1) (396 contributions)
-* [@github-actions[bot]](https://github.com/apps/github-actions) (25 contributions)
+* [@TheVicky1](https://github.com/TheVicky1) (398 contributions)
+* [@github-actions[bot]](https://github.com/apps/github-actions) (37 contributions)
 * [@mamoun123121314](https://github.com/mamoun123121314) (11 contributions)
 * [@dependabot[bot]](https://github.com/apps/dependabot) (8 contributions)
 * [@kartikbhai23](https://github.com/kartikbhai23) (8 contributions)
 * [@8Ashwinee](https://github.com/8Ashwinee) (5 contributions)
-* [@ashishkzen1](https://github.com/ashishkzen1) (3 contributions)
+* [@ashishkzen1](https://github.com/ashishkzen1) (4 contributions)
 * [@sude-nur11](https://github.com/sude-nur11) (3 contributions)
 * [@Aaditya1305](https://github.com/Aaditya1305) (2 contributions)
 * [@flaviomartil](https://github.com/flaviomartil) (2 contributions)
@@ -30,6 +30,7 @@ We celebrate every developer, designer, documentarian, and tester who has helped
 * [@DevByPurva](https://github.com/DevByPurva) (1 contribution)
 * [@jay23606](https://github.com/jay23606) (1 contribution)
 * [@jwalith4418-Mj](https://github.com/jwalith4418-Mj) (1 contribution)
+* [@loaff123](https://github.com/loaff123) (1 contribution)
 * [@MentalOfCrow](https://github.com/MentalOfCrow) (1 contribution)
 * [@PrathamShenoy14](https://github.com/PrathamShenoy14) (1 contribution)
 * [@suirindo](https://github.com/suirindo) (1 contribution)

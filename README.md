@@ -251,15 +251,20 @@ GitVerse/
 │   ├── ISSUE_TEMPLATE/        # Structured YAML issue templates
 │   └── workflows/             # Automated test, canary, and release automation
 ├── api/                       # Vercel Serverless Function entrypoints
+│   ├── login/                 # OAuth login initiation handler
 │   ├── markdown/              # Content-negotiated Markdown representations
 │   ├── private/               # Ephemeral private calculation & token revocation
-│   └── result/                # Public report serverless handler
+│   ├── result/                # Public report serverless handler
+│   └── stars/                 # Cached repository stargazer counter
 ├── cmd/
+│   ├── devserver/             # Local development server (http://localhost:8787)
 │   ├── gendocs/               # SSG & documentation generation engine
 │   └── gitverse/              # Main compiled CLI application entrypoint
 ├── docs/                      # Comprehensive technical & contributor documentation
 │   ├── assets/                # Logos, screenshots, and visual assets
+│   ├── guides/                # Badge playbooks, CLI, Docker, and automation guides
 │   ├── ARCHITECTURE.md        # Dual-engine system architecture
+│   ├── CLI_REFERENCE.md       # Complete CLI flags and shell completion guide
 │   ├── CONTRIBUTING-BEGINNERS.md # Step-by-step first PR guide
 │   ├── DATA_MODEL.md          # Schema specifications & provenance rules
 │   ├── DESIGN_SYSTEM.md       # Color tokens, typography, and styling
@@ -267,19 +272,27 @@ GitVerse/
 │   └── SECURITY.md            # Zero-retention security guarantees
 ├── internal/
 │   ├── catalog/               # Single source of truth for all 15 achievements
+│   ├── cli/                   # CLI runner, --badge, --markdown, shell completion
 │   ├── counters/              # Live API telemetry collectors (PRs, stars, discussions)
+│   ├── fixtures/              # Offline test fixtures and mock sources
 │   ├── official/              # GitHub HTML profile parsers & detail extraction
 │   ├── progress/              # Tier milestone calculations and calibration floor
-│   ├── render/                # Terminal ANSI color & shelf formatting
+│   ├── render/                # Terminal ANSI, JSON, and Markdown table renderers
 │   ├── report/                # Aggregator binding profile data & live counters
-│   └── webui/                 # Web templates, static assets, and scripts
+│   ├── webui/                 # Web templates, static assets, and scripts
+│   └── wording/               # Human-readable progress phrasing and shelf grouping
 ├── site/                      # Static production site assets and documentation
 ├── scripts/                   # Local preview server, asset generators, benchmarks
 ├── CHANGELOG.md               # Semantic Versioning release history
 ├── CONTRIBUTING.md            # Comprehensive contributor guidelines
 ├── CONTRIBUTORS.md            # Community recognition hall of fame
+├── Dockerfile                 # Multi-stage container build for GitVerse CLI
+├── docker-compose.yml         # Local container compose configuration
 ├── LICENSE                    # Permissive MIT License
-└── SECURITY.md                # Responsible vulnerability disclosure policy
+├── Makefile                   # Build, test, lint, and gendocs targets
+├── NOTICE.md                  # Upstream copyright and third-party attributions
+├── SECURITY.md                # Responsible vulnerability disclosure policy
+└── vercel.json                # Vercel routing, headers, and CSP configuration
 ```
 
 ---
@@ -292,6 +305,8 @@ Comprehensive technical specifications, operational runbooks, and contributor gu
 
 | Document | Purpose |
 | :--- | :--- |
+| 📚 [**Complete Docs Index**](docs/INDEX.md) | Full directory of all 55+ technical guides, playbooks, and references |
+| ⚡ [**CLI Reference**](docs/CLI_REFERENCE.md) | All CLI flags (`--badge`, `--markdown`, `--json`, `--all`) and shell completions |
 | 🌱 [**Beginner Contributing**](docs/CONTRIBUTING-BEGINNERS.md) | Step-by-step zero-to-PR walkthrough for first-time open-source contributors |
 | 💻 [**Windows Setup Guide**](docs/CONTRIBUTING-WINDOWS.md) | Environment configuration and PowerShell instructions for Windows developers |
 | 🏗️ [**Architecture**](docs/ARCHITECTURE.md) | Dual-engine system architecture, in-memory execution, and data flow |
@@ -357,7 +372,7 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
 <div align="center">
 
 <!-- contributors:start -->
-[![Contributors Count](https://img.shields.io/badge/CONTRIBUTORS-18-d4af37?style=for-the-badge)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
+[![Contributors Count](https://img.shields.io/badge/CONTRIBUTORS-19-d4af37?style=for-the-badge)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
 
 <table>
   <tr>
@@ -380,6 +395,7 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/jwalith4418-Mj"><img src="https://avatars.githubusercontent.com/u/232281058?v=4&s=100" width="72" height="72" alt="@jwalith4418-Mj" style="border-radius:50%;"/><br /><sub><b>@jwalith4418-Mj</b></sub></a></td>
+    <td align="center"><a href="https://github.com/loaff123"><img src="https://avatars.githubusercontent.com/u/133622825?v=4&s=100" width="72" height="72" alt="@loaff123" style="border-radius:50%;"/><br /><sub><b>@loaff123</b></sub></a></td>
     <td align="center"><a href="https://github.com/MentalOfCrow"><img src="https://avatars.githubusercontent.com/u/145018989?v=4&s=100" width="72" height="72" alt="@MentalOfCrow" style="border-radius:50%;"/><br /><sub><b>@MentalOfCrow</b></sub></a></td>
     <td align="center"><a href="https://github.com/PrathamShenoy14"><img src="https://avatars.githubusercontent.com/u/140513705?v=4&s=100" width="72" height="72" alt="@PrathamShenoy14" style="border-radius:50%;"/><br /><sub><b>@PrathamShenoy14</b></sub></a></td>
     <td align="center"><a href="https://github.com/suirindo"><img src="https://avatars.githubusercontent.com/u/45725946?v=4&s=100" width="72" height="72" alt="@suirindo" style="border-radius:50%;"/><br /><sub><b>@suirindo</b></sub></a></td>
@@ -399,7 +415,7 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
   <h2>License</h2>
 </div>
 
-GitVerse is open-source software distributed under the permissive [MIT License](LICENSE).
+GitVerse is open-source software distributed under the permissive [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for upstream copyright and third-party attribution details.
 
 ---
 
